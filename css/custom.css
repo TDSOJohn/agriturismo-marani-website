@@ -1,0 +1,304 @@
+/* Agriturismo Marani: layout adjustments on top of the original theme (style.css) */
+
+/* ---- one shared column: header, menu, text and footer start on the same line ---- */
+@media screen and (min-width: 48em) {
+	.wrap,
+	#masthead .wrap,
+	.navigation-top .wrap,
+	.page-one-column .panel-content .wrap {
+		max-width: 836px; /* 740px of content + 48px on each side */
+		padding-left: 48px;
+		padding-right: 48px;
+	}
+}
+
+/* ---- header ---- */
+.site-branding .wrap {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 10px;
+}
+.site-branding .wrap:after { display: none; }
+.custom-logo-link {
+	flex: none;
+	line-height: 0;
+	padding-right: 0;
+}
+.custom-logo-link img {
+	filter: drop-shadow(0 0 3px rgba(0, 0, 0, .7));
+	height: 64px;
+	margin-left: -10px; /* the image has an empty border: this lines the suns up with the name */
+	max-width: none;
+}
+body.has-header-image .site-title,
+body.has-header-image .site-description { text-shadow: 0 1px 4px rgba(0, 0, 0, .65); }
+body.has-header-image .site-description { opacity: 1; }
+.site-title { font-size: clamp(1.125rem, 6vw, 1.5rem); }
+
+/* darker photo behind the name, so that it can be read */
+.custom-header-media:before { background: rgba(0, 0, 0, .42); }
+.twentyseventeen-front-page .custom-header-media:before {
+	background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 35%, rgba(0, 0, 0, .65) 80%);
+}
+
+@media screen and (min-width: 48em) {
+	.site-branding .wrap {
+		align-items: center;
+		flex-direction: row;
+		gap: 24px;
+	}
+	.custom-logo-link img {
+		height: 80px;
+		margin-left: -13px;
+	}
+	.site-title { font-size: 1.75rem; }
+	.twentyseventeen-front-page.has-header-image .custom-header-media:before {
+		background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, .65) 65%);
+		height: 45%;
+	}
+}
+@media screen and (min-width: 56em) {
+	.site-title { font-size: 2rem; }
+}
+
+/* phones: shorter photo on the home page, so the menu is visible straight away */
+@media screen and (max-width: 47.99em) {
+	.has-header-image.twentyseventeen-front-page .custom-header {
+		height: 50vh;
+		height: 50svh;
+	}
+}
+
+/* ---- menu ---- */
+.colors-custom .navigation-top .current-menu-item > a,
+.colors-custom .navigation-top .current_page_item > a,
+.colors-custom .navigation-top .current-menu-ancestor > a,
+.colors-custom .main-navigation a:hover,
+.colors-custom .navigation-top .menu-scroll-down,
+.colors-custom .site-info a,
+.colors-custom .entry-content h2,
+.colors-custom .entry-content h3 { color: hsl(144, 60%, 26%); }
+
+@media screen and (min-width: 48em) {
+	.main-navigation > div > ul > li > a { padding-left: .75em; padding-right: .75em; }
+	.navigation-top nav { margin-left: -.75em; }
+	.colors-custom .main-navigation li li:hover,
+	.colors-custom .main-navigation li li.focus { background: hsl(144, 60%, 26%); }
+	.colors-custom .main-navigation li li:hover > a,
+	.colors-custom .main-navigation li li.focus > a { color: #fff; }
+}
+@media screen and (min-width: 56em) {
+	.main-navigation > div > ul > li > a { padding-left: 1.1em; padding-right: 1.1em; }
+	.navigation-top nav { margin-left: -1.1em; }
+}
+
+/* ---- language selector: IT and EN always visible in the menu bar ---- */
+.lang-switch {
+	border: 1px solid hsl(144, 60%, 26%);
+	border-radius: 4px;
+	display: flex;
+	font-size: 14px;
+	font-weight: 700;
+	line-height: 32px;
+	position: absolute;
+	right: 30px;
+	text-align: center;
+	top: 8px;
+}
+.lang-switch > * {
+	display: block;
+	position: relative;
+	text-decoration: none;
+	width: 38px;
+}
+.lang-switch .current { background: hsl(144, 60%, 26%); color: #fff; }
+.lang-switch a:after { bottom: -6px; content: ""; left: 0; position: absolute; right: 0; top: -6px; } /* easier to tap */
+.lang-switch a:hover { background: hsl(144, 30%, 92%); }
+.lang-switch a:focus-visible { outline: 2px solid hsl(144, 60%, 26%); outline-offset: 3px; }
+@media screen and (min-width: 30em) {
+	.lang-switch { right: max(32px, calc(50% - 318px)); } /* right edge of the 700px text column */
+}
+@media screen and (min-width: 48em) {
+	.navigation-top .wrap { align-items: center; display: flex; }
+	.navigation-top .wrap:before,
+	.navigation-top .wrap:after { display: none; }
+	.navigation-top nav { flex: 1 1 auto; min-width: 0; }
+	.lang-switch { flex: none; position: static; }
+}
+
+/* ---- titles: same style on every page ---- */
+body.page:not(.twentyseventeen-front-page) .entry-title,
+.entry-content h1,
+.page-title {
+	font-size: 1.75rem;
+	font-weight: 800;
+	letter-spacing: 0;
+	line-height: 1.25;
+	margin: 0;
+	padding: 0;
+	text-transform: none;
+}
+.colors-custom .entry-content h1 { color: hsl(144, 50%, 13%); }
+.entry-content h1 { margin-bottom: .75em; }
+.entry-content h2,
+.entry-content h3 {
+	font-weight: 700;
+	line-height: 1.3;
+	margin: 0 0 .75em;
+	padding: 1.75em 0 0;
+}
+.entry-content h2 { font-size: 1.5rem; }
+.entry-content h3 { font-size: 1.25rem; }
+.entry-content h2 strong,
+.entry-content h3 strong { font-weight: inherit; }
+.entry-content > h2:first-child { padding-top: 0; }
+.page.page-one-column .entry-header,
+.twentyseventeen-front-page.page-one-column .entry-header { margin-bottom: 1.5em; }
+@media screen and (min-width: 48em) {
+	body.page:not(.twentyseventeen-front-page) .entry-title,
+	.entry-content h1,
+	.page-title { font-size: 2.25rem; }
+	.site-content { padding-top: 4em; }
+	.panel-content .wrap { padding-bottom: 3em; padding-top: 4em; }
+}
+
+/* ---- rooms ---- */
+.entry-content a img.alignleft,
+.entry-content a img.alignright { margin-top: 0; }
+
+/* ---- booking page ---- */
+.info-grid {
+	display: grid;
+	gap: 1.75em 2.5em;
+	grid-template-columns: 1fr;
+	margin: 2em 0;
+}
+.info-grid h2 {
+	font-size: 1rem;
+	margin: 0 0 .4em;
+	padding: 0;
+}
+.info-grid p { margin: 0; line-height: 1.7; }
+.entry-content > .wp-block-buttons:first-child { margin-top: 0; }
+@media screen and (min-width: 40em) {
+	.logo-row { gap: 32px; }
+	.info-grid { grid-template-columns: 1fr 1fr; }
+}
+
+/* ---- map ---- */
+.entry-content iframe {
+	display: block;
+	height: 450px;
+	max-width: 100%;
+	width: 100%;
+}
+@media screen and (max-width: 47.99em) {
+	.entry-content iframe { height: 340px; }
+}
+
+/* ---- Carta dei Servizi ---- */
+.logo-row {
+	align-items: center;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	margin-bottom: 2em;
+}
+.logo-row figure { margin: 0; }
+.logo-row img { display: block; height: clamp(60px, 20vw, 100px) !important; width: auto !important; }
+.logo-row a,
+.logo-row a:hover,
+.logo-row a:focus { -webkit-box-shadow: none !important; box-shadow: none !important; }
+.index-list {
+	background: hsl(144, 30%, 96%);
+	margin: 0 0 1em;
+	padding: 1.25em 1.5em 1.25em 3em;
+}
+.index-list li { padding: .3em 0 .3em .25em; }
+@media screen and (min-width: 40em) {
+	.index-list { columns: 2; column-gap: 3em; }
+	.index-list li { break-inside: avoid; }
+}
+.services h2 { font-size: 1.25rem; margin-bottom: .5em; padding-top: 1.5em; }
+.services ul { margin: 0; padding-left: 1.25em; }
+
+/* ---- footer ---- */
+.footer-grid {
+	align-items: flex-start;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 28px 24px;
+	justify-content: space-between;
+}
+.footer-grid:before,
+.footer-grid:after { display: none !important; }
+.footer-contacts { font-style: normal; line-height: 1.7; }
+.footer-contacts strong { color: hsl(144, 50%, 13%); }
+.footer-logos,
+.footer-social { align-items: center; display: flex; gap: 16px; }
+.footer-logos img { height: 64px; width: auto; }
+.footer-social img { display: block; height: 44px; width: 44px; }
+.site-footer .widget-area .footer-logos a,
+.site-footer .widget-area .footer-social a,
+.site-footer .widget-area .footer-logos a:hover,
+.site-footer .widget-area .footer-social a:hover,
+.site-footer .widget-area .footer-logos a:focus,
+.site-footer .widget-area .footer-social a:focus { -webkit-box-shadow: none; box-shadow: none; }
+.site-footer .widget-area { padding-bottom: 1em; padding-top: 1em; }
+.site-info { float: none; width: auto; }
+
+/* ---- home: less empty space under the three photos ---- */
+.entry-content .wp-block-columns:has(.wp-block-gallery) { margin-bottom: 0; }
+
+/* ---- page not found ---- */
+.error404 #primary .page-header,
+.error404:not(.has-sidebar) #primary .page-content { float: none !important; width: auto !important; }
+.error404 .page-header { padding-bottom: 1.5em; }
+
+/* ---- photos open large on the page (js/custom.js) ---- */
+.js .entry-content a.photo-link { cursor: zoom-in; }
+.photo-view {
+	background: transparent;
+	border: 0;
+	height: 100%;
+	margin: 0;
+	max-height: none;
+	max-width: none;
+	overflow: hidden;
+	padding: 0;
+	width: 100%;
+}
+.photo-view::backdrop { background: rgba(0, 0, 0, .88); }
+.photo-view img {
+	left: 50%;
+	max-height: calc(100% - 128px);
+	max-width: calc(100% - 32px);
+	position: absolute;
+	top: 50%;
+	transform: translate(-50%, -50%);
+}
+.colors-custom .photo-view button,
+.colors-custom .photo-view button:hover,
+.colors-custom .photo-view button:focus {
+	background: rgba(0, 0, 0, .6);
+	border-radius: 50%;
+	color: #fff;
+	font-size: 28px;
+	height: 48px;
+	line-height: 48px;
+	padding: 0;
+	position: absolute;
+	text-shadow: none;
+	width: 48px;
+	z-index: 1;
+}
+.colors-custom .photo-view button:focus-visible { outline: 2px solid #fff; }
+.photo-view .photo-close { right: 8px; top: 8px; }
+.photo-view .photo-prev { bottom: 8px; left: calc(50% - 60px); }
+.photo-view .photo-next { bottom: 8px; right: calc(50% - 60px); }
+@media screen and (min-width: 48em) {
+	.photo-view img { max-width: calc(100% - 160px); max-height: calc(100% - 64px); }
+	.photo-view .photo-prev { bottom: auto; left: 16px; top: calc(50% - 24px); }
+	.photo-view .photo-next { bottom: auto; right: 16px; top: calc(50% - 24px); }
+}

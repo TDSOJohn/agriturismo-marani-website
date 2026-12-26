@@ -1,0 +1,28 @@
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+.directory
+.Trash-*/
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+
+# Local settings and secrets
+.env
+.env.*
+.claude/settings.local.json
+
+# WordPress backups and exports (never publish)
+*.sql
+*.sql.gz
+*.WordPress.*.xml
